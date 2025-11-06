@@ -1,0 +1,60 @@
+import 'dart:io';
+
+void main() {
+  List<Map<String, dynamic>> Students = [];
+  while (true) {
+    stdout.write("Enter Student Name (or 'stop' to finish :");
+    String? name = stdin.readLineSync();
+    if (name == null || name.toLowerCase() == 'stop') break;
+
+    stdout.write("Enter Student ID:");
+    int id = int.parse(stdin.readLineSync()!);
+
+    bool idExists = Students.any((student) => student['id'] == id);
+    if (idExists) {
+      print("ID Already Exists , Please Try Again ");
+      continue;
+    }
+    stdout.write("Enter Student Score: ");
+    double Score = double.parse(stdin.readLineSync()!);
+
+    String Greade = getGrade(Score);
+    Students.add({
+      'name': 'name',
+      'id': id,
+      'Score': Score,
+      'Greade': Greade
+    });
+  }
+    Students.sort((a,b) => b['Score'].compareTo(a['Score']));
+
+    print("===== Student Record ====");
+    for(var Student in Students){
+      print
+        ("\Name: ${Student['name']},Id : ${Student['Id']}, Score : ${Student['Score']},Greade :${Student['Greade']}");
+    }
+    print("\nTotal Number of Students is :${Students.length}");
+     if (Students.isNotEmpty){
+       double highest = Students.first['Score'];
+       double lowest = Students.last['Score'];
+       print('Highest Score is $highest');
+       print('Lowest Score is $lowest');
+
+     }
+
+
+
+}
+
+String getGrade(double score) {
+  if (score >= 80) return "A+";
+  else if (score >= 70) return "A";
+  else if (score >= 60) return "B";
+  else if (score >= 50) return "C";
+  else if (score >= 40) return "D";
+  else return "F";
+}
+
+
+
+
